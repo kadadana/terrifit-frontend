@@ -1,35 +1,73 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
+    return (
+        <Tabs screenOptions={{
+            tabBarActiveTintColor: '#FF3B30',
+            tabBarInactiveTintColor: '#888',
+            headerShown: true,
+            headerTitle: "TerriFit",
+            headerTitleAlign: 'center',
+            headerStyle: { backgroundColor: '#000' },
+            headerTintColor: '#FF3B30',
+            headerTitleStyle: {
+                fontWeight: 'bold',
+                fontSize: 22,
+            },
+            tabBarStyle: {
+                backgroundColor: '#000',
+                borderTopColor: '#111',
+            },
+        }}>
+            <Tabs.Screen
+                name="home"
+                options={{
+                    tabBarLabel: 'Home',
+                    tabBarIcon: ({ color, focused }) =>
+                        <Ionicons
+                            name="fitness"
+                            size={focused ? 28 : 20}
+                            color={color}
+                        />,
+                }}
+            />
+            <Tabs.Screen
+                name="workouts"
+                options={{
+                    tabBarLabel: 'Workouts',
+                    tabBarIcon: ({ color, focused }) =>
+                        <Ionicons
+                            name="walk"
+                            size={focused ? 28 : 20}
+                            color={color}
+                        />,
+                }}
+            />
+            <Tabs.Screen
+                name="exercises"
+                options={{
+                    tabBarLabel: 'Exercises',
+                    tabBarIcon: ({ color, focused }) =>
+                        <Ionicons
+                            name="basketball"
+                            size={focused ? 28 : 20}
+                            color={color}
+                        />,
+                }}
+            />
+            <Tabs.Screen
+                name="profile"
+                options={{
+                    tabBarLabel: 'Profile',
+                    tabBarIcon: ({ color, focused }) =>
+                        <Ionicons
+                            name="person"
+                            size={focused ? 28 : 20}
+                            color={color}
+                        />,
+                }}
+            />
+        </Tabs>
+    );
 }
