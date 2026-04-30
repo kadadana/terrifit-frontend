@@ -1,73 +1,113 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Tabs } from 'expo-router';
+import { COLORS } from "@/constants/theme";
+import { Ionicons } from "@expo/vector-icons";
+import { Tabs, useRouter } from "expo-router";
+import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
+import {
+  Platform,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 export default function TabLayout() {
+  if (Platform.OS === "android") {
+    const router = useRouter();
     return (
-        <Tabs screenOptions={{
-            tabBarActiveTintColor: '#FF3B30',
-            tabBarInactiveTintColor: '#888',
-            headerShown: true,
-            headerTitle: "TerriFit",
-            headerTitleAlign: 'center',
-            headerStyle: { backgroundColor: '#000' },
-            headerTintColor: '#FF3B30',
-            headerTitleStyle: {
-                fontWeight: 'bold',
-                fontSize: 22,
-            },
-            tabBarStyle: {
-                backgroundColor: '#000',
-                borderTopColor: '#111',
-            },
-        }}>
-            <Tabs.Screen
-                name="home"
-                options={{
-                    tabBarLabel: 'Home',
-                    tabBarIcon: ({ color, focused }) =>
-                        <Ionicons
-                            name="fitness"
-                            size={focused ? 28 : 20}
-                            color={color}
-                        />,
-                }}
-            />
-            <Tabs.Screen
-                name="workouts"
-                options={{
-                    tabBarLabel: 'Workouts',
-                    tabBarIcon: ({ color, focused }) =>
-                        <Ionicons
-                            name="walk"
-                            size={focused ? 28 : 20}
-                            color={color}
-                        />,
-                }}
-            />
-            <Tabs.Screen
-                name="exercises"
-                options={{
-                    tabBarLabel: 'Exercises',
-                    tabBarIcon: ({ color, focused }) =>
-                        <Ionicons
-                            name="basketball"
-                            size={focused ? 28 : 20}
-                            color={color}
-                        />,
-                }}
-            />
-            <Tabs.Screen
-                name="profile"
-                options={{
-                    tabBarLabel: 'Profile',
-                    tabBarIcon: ({ color, focused }) =>
-                        <Ionicons
-                            name="person"
-                            size={focused ? 28 : 20}
-                            color={color}
-                        />,
-                }}
-            />
-        </Tabs>
+      <Tabs
+        tabBar={(props) => (
+          <View style={styles.tabContainer}>
+            {props.state.routes.map((route, index) => {
+              const isFocused = props.state.index === index;
+
+              const onPress = () => {
+                router.replace(`/(tabs)/${route.name}` as any);
+              };
+
+              const icons: any = {
+                home: "fitness",
+                programs: "walk",
+                exercises: "basketball",
+                profile: "person",
+              };
+
+              return (
+                <TouchableOpacity
+                  key={route.name}
+                  onPress={onPress}
+                  style={styles.tabButton}
+                >
+                  <Ionicons
+                    name={icons[route.name]}
+                    size={isFocused ? 28 : 22}
+                    color={isFocused ? "#FF3B30" : "#888"}
+                  />
+                  <Text
+                    style={[
+                      styles.tabLabel,
+                      {
+                        color: isFocused ? "#FF3B30" : "#888",
+                      },
+                    ]}
+                  >
+                    {route.name.toUpperCase()}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        )}
+        screenOptions={{ headerShown: false }}
+      >
+        <Tabs.Screen name="home" />
+        <Tabs.Screen name="programs" />
+        <Tabs.Screen name="exercises" />
+        <Tabs.Screen name="profile" />
+      </Tabs>
     );
+  }
+
+  return (
+    <NativeTabs iconColor={COLORS.primary}>
+      <NativeTabs.Trigger name="home">
+        <Label>Home</Label>
+        <Icon sf="house.fill" drawable="ic_home" />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="programs">
+        <Icon sf="dumbbell.fill" drawable="ic_workout" />
+        <Label>Programs</Label>
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="exercises">
+        <Icon
+          sf="figure.strengthtraining.traditional"
+          drawable="ic_exercises"
+        />
+        <Label>Exercises</Label>
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="profile">
+        <Icon sf="person.circle.fill" drawable="ic_profile" />
+        <Label>Profile</Label>
+      </NativeTabs.Trigger>
+    </NativeTabs>
+  );
 }
+const styles = StyleSheet.create({
+  tabContainer: {
+    flexDirection: "row",
+    backgroundColor: "#000",
+    height: Platform.OS === "ios" ? 90 : 70,
+    borderTopWidth: 1,
+    borderTopColor: "#333",
+    paddingBottom: Platform.OS === "ios" ? 25 : 10,
+  },
+  tabButton: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  tabLabel: {
+    fontSize: 10,
+    fontWeight: "bold",
+    marginTop: 4,
+  },
+});

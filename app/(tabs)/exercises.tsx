@@ -1,22 +1,18 @@
-import { StyleSheet, Text, View } from 'react-native';
+import AppView from '@/components/AppView';
+import { StyleSheet, Text } from 'react-native';
 
 //TODO: Implement Exercises screen
 export default function ExercisesScreen() {
     return (
-        <View style={styles.container}>
+        <AppView
+            scrollable={true}
+            isTabScreen={true}>
             <Text style={styles.text}>Exercises</Text>
-        </View>
+        </AppView>
     );
 }
 
 const styles = StyleSheet.create({
-    container:
-    {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#000000'
-    },
     text: {
         color: '#fff',
         fontSize: 20
