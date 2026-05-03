@@ -1,3 +1,4 @@
+import { COLORS, MARGIN } from "@/constants/theme";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
@@ -27,7 +28,7 @@ export default function AuthCheck() {
   return (
     <View style={styles.container}>
       <Text style={styles.logo}>TerriFit</Text>
-      <ActivityIndicator size="large" color="#FF3B30" />
+      <ActivityIndicator size="large" color={COLORS.primary} />
       <Text style={styles.text}>Loading...</Text>
     </View>
   );
@@ -36,19 +37,19 @@ export default function AuthCheck() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#000",
+    backgroundColor: COLORS.background,
     justifyContent: "center",
     alignItems: "center",
   },
   logo: {
     fontSize: 42,
     fontWeight: "bold",
-    color: "#FF3B30",
-    marginBottom: 20,
+    color: COLORS.primary,
+    marginBottom: MARGIN.l,
   },
   text: {
-    color: "#888",
-    marginTop: 15,
+    color: COLORS.gray,
+    marginTop: MARGIN.m,
     fontSize: 16,
   },
 });

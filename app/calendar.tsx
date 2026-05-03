@@ -54,13 +54,18 @@ export default function CalendarScreen() {
   const currentProgram = programMap[selectedDateStr || ""];
 
   return (
-    <AppView scrollable={true} isTabScreen={false}>
+    <AppView
+      scrollable={false}
+      isTabScreen={false}
+      showHeader={true}
+      title="Calendar"
+    >
       <View>
         <View style={styles.calendarHeader}>
           <TouchableOpacity
             onPress={() => setCurrentDate(new Date(year, month - 1))}
           >
-            <Ionicons name="chevron-back" size={24} color={COLORS.primary} />
+            <Ionicons name="chevron-back" size={24} color={COLORS.white} />
           </TouchableOpacity>
           <Text style={[GlobalStyles.title, { fontSize: 20 }]}>
             {monthName}
@@ -68,7 +73,7 @@ export default function CalendarScreen() {
           <TouchableOpacity
             onPress={() => setCurrentDate(new Date(year, month + 1))}
           >
-            <Ionicons name="chevron-forward" size={24} color={COLORS.primary} />
+            <Ionicons name="chevron-forward" size={24} color={COLORS.white} />
           </TouchableOpacity>
         </View>
 

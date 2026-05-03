@@ -40,13 +40,13 @@ export default function TabLayout() {
                   <Ionicons
                     name={icons[route.name]}
                     size={isFocused ? 28 : 22}
-                    color={isFocused ? "#FF3B30" : "#888"}
+                    color={isFocused ? COLORS.primary : COLORS.gray}
                   />
                   <Text
                     style={[
                       styles.tabLabel,
                       {
-                        color: isFocused ? "#FF3B30" : "#888",
+                        color: isFocused ? COLORS.primary : COLORS.gray,
                       },
                     ]}
                   >
@@ -94,10 +94,10 @@ export default function TabLayout() {
 const styles = StyleSheet.create({
   tabContainer: {
     flexDirection: "row",
-    backgroundColor: "#000",
+    backgroundColor: COLORS.background,
     height: Platform.OS === "ios" ? 90 : 70,
     borderTopWidth: 1,
-    borderTopColor: "#333",
+    borderTopColor: COLORS.border,
     paddingBottom: Platform.OS === "ios" ? 25 : 10,
   },
   tabButton: {

@@ -26,7 +26,7 @@ export default function LoginScreen() {
   };
 
   return (
-    <AppView scrollable={false} isTabScreen={false}>
+    <AppView scrollable={false} isTabScreen={false} showHeader={false}>
       <View style={styles.loginContainer}>
         <Text style={styles.logo}>TerriFit</Text>
 
@@ -71,7 +71,7 @@ export default function LoginScreen() {
 
 const styles = StyleSheet.create({
   loginContainer: {
-    paddingTop: "20%",
+    paddingTop: "40%",
     paddingHorizontal: SPACING.m,
   },
   logo: {

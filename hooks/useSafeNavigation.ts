@@ -43,8 +43,6 @@ export const useSafeNavigation = () => {
       if (isNavigating.current) return;
       isNavigating.current = true;
 
-      // KANKA MEVZU BURADA:
-      // Eğer geri gidilecek bir yer varsa Stack'i temizle
       if (router.canGoBack()) {
         router.dismissAll();
       }

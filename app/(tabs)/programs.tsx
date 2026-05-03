@@ -8,7 +8,6 @@ import React, { useState } from "react";
 import {
   FlatList,
   Keyboard,
-  Platform,
   Text,
   TextInput,
   TouchableOpacity,
@@ -35,7 +34,12 @@ export default function ProgramsScreen() {
   );
 
   return (
-    <AppView isTabScreen={true} scrollable={false}>
+    <AppView
+      isTabScreen={true}
+      scrollable={false}
+      showHeader={true}
+      title="Programs"
+    >
       <View>
         <View style={GlobalStyles.tabContainer}>
           <TouchableOpacity
@@ -119,9 +123,6 @@ export default function ProgramsScreen() {
             <ProgramItemCard programItem={item} />
           </View>
         )}
-        contentContainerStyle={{
-          paddingBottom: Platform.OS === "ios" ? 323 : 20,
-        }}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={() => (
           <View style={{ alignItems: "center", marginTop: 50 }}>

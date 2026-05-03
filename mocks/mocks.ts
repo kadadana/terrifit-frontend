@@ -197,7 +197,7 @@ export const MOCK_YOURS: ProgramView[] = [
     saveCount: 532,
     picDir: "agasga",
     createdAt: new Date(Date.now() - 2 * 60 * 1000),
-    isPublic: true,
+    isPublic: false,
     workouts: [],
   },
   {
@@ -308,5 +308,5 @@ export const MOCK_PROFILE: ProfileView = {
   birthDate: new Date("2001-04-13"),
   height: 180,
   weight: 80,
-  programs: MOCK_YOURS,
+  programs: [...MOCK_YOURS, ...MOCK_EXPLORE],
 };

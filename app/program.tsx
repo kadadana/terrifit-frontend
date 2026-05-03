@@ -1,6 +1,6 @@
 import AppView from "@/components/AppView";
 import WorkoutItemCard from "@/components/WorkoutItemCard";
-import { COLORS, MARGIN } from "@/constants/theme";
+import { COLORS, MARGIN, SPACING } from "@/constants/theme";
 import { MOCK_PROGRAM_DETAILS } from "@/mocks/mocks";
 import { GlobalStyles } from "@/styles/globalStyles";
 import { Ionicons } from "@expo/vector-icons";
@@ -10,18 +10,17 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function ProgramDetailScreen() {
   const { id } = useLocalSearchParams();
+  const program = MOCK_PROGRAM_DETAILS;
 
   const ListHeader = () => (
     <View>
-      <Text style={styles.programTitle}>{MOCK_PROGRAM_DETAILS.name}</Text>
-      {MOCK_PROGRAM_DETAILS.description && (
-        <Text style={styles.programDesc}>
-          {MOCK_PROGRAM_DETAILS.description}
-        </Text>
+      <Text style={styles.programTitle}>{program.name}</Text>
+      {program.description && (
+        <Text style={styles.programDesc}>{program.description}</Text>
       )}
       <TouchableOpacity style={styles.startWorkoutButton} activeOpacity={0.9}>
         <Text style={styles.startText}>START WORKOUT</Text>
-        <Ionicons name="play" size={18} color="#000" />
+        <Ionicons name="play" size={18} color={COLORS.background} />
       </TouchableOpacity>
       <Text style={styles.sectionTitle}>Exercises</Text>
       <View style={[GlobalStyles.divider]}></View>
@@ -29,11 +28,18 @@ export default function ProgramDetailScreen() {
   );
 
   return (
-    <AppView scrollable={true} isTabScreen={false}>
-      <ListHeader></ListHeader>
-      {MOCK_PROGRAM_DETAILS.workouts?.map((item) => (
-        <WorkoutItemCard key={item.id} workout={item} />
-      ))}
+    <AppView
+      isTabScreen={false}
+      scrollable={true}
+      showHeader={true}
+      title={program.name}
+    >
+      <View style={{ paddingTop: SPACING.m }}>
+        <ListHeader></ListHeader>
+        {program.workouts?.map((item) => (
+          <WorkoutItemCard key={item.id} workout={item} />
+        ))}
+      </View>
     </AppView>
   );
 }

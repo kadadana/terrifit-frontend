@@ -100,7 +100,12 @@ export default function CreateProfile() {
   };
 
   return (
-    <AppView isTabScreen={false} scrollable={true}>
+    <AppView
+      isTabScreen={false}
+      scrollable={true}
+      showHeader={true}
+      title="Create Profile"
+    >
       <View
         style={[
           GlobalStyles.container,

@@ -1,128 +1,103 @@
 import { COLORS } from "@/constants/theme";
 import { GlobalStyles } from "@/styles/globalStyles";
+import React from "react";
 import { Platform, ScrollView, StatusBar, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { AppHeader } from "./AppHeader";
 
 interface AppViewProps {
   children: React.ReactNode;
-  isTabScreen: boolean;
-  scrollable: boolean;
+  isTabScreen?: boolean;
+  scrollable?: boolean;
+  title?: string;
+  showHeader?: boolean;
 }
 /**
- * AppView Component
+ * The core layout wrapper for the TerriFit application.
+ * Standardizes page structure including Header integration, StatusBar management,
+ * Safe Area insets, and conditional scrolling logic.
  *
- * This is the primary layout wrapper for the TerriFit application.
- * It handles platform-specific (iOS/Android) layout constraints,
- * safe area insets, status bar styling, and dynamic scroll behavior.
- *
- * @param {React.ReactNode} children - The content to be rendered within the view.
- * @param {boolean} isTabScreen - Set to true if the screen is part of a Bottom Tab Navigator.
- * Prevents layout overlapping on iOS devices.
- * @param {boolean} scrollable - Determines if the content should be wrapped in a ScrollView.
- *
+ * @component
  * @example
- * // For a scrollable feed screen inside tabs:
- * <AppView isTabScreen={true} scrollable={true}>
- * <FeedContent />
+ * ```tsx
+ * <AppView title="Dashboard" isTabScreen={true} scrollable={true}>
+ * <YourComponent />
  * </AppView>
+ * ```
  *
- * @example
- * // For a fixed-position screen without scrolling:
- * <AppView isTabScreen={false} scrollable={false}>
- * <StaticContent />
- * </AppView>
+ * @param {AppViewProps} props - Component properties
+ * @param {React.ReactNode} props.children - The content to be rendered within the view.
+ * @param {boolean} [props.isTabScreen=false] - Indicates if the screen is a root Tab screen.
+ * If true, applies specific bottom padding to prevent overlap with the TabBar.
+ * @param {boolean} [props.scrollable=true] - Determines whether the content should be
+ * wrapped in a `ScrollView`. If false, uses a standard `View` with `flex: 1`.
+ * @param {string} [props.title="TerriFit"] - The text displayed in the `AppHeader`.
+ * @param {boolean} [props.showHeader=true] - Controls the visibility of the `AppHeader` component.
+ *
+ * @returns {JSX.Element} A standardized page container.
  */
 const AppView: React.FC<AppViewProps> = ({
   children,
   isTabScreen = false,
   scrollable = true,
+  title = "TerriFit",
+  showHeader = true,
 }) => {
-  const ContentWrapper = scrollable ? ScrollView : View;
-  var injectedChildren;
+  const insets = useSafeAreaInsets();
 
-  if (isTabScreen) {
-    if (scrollable) {
-      injectedChildren = (
-        <ScrollView showsVerticalScrollIndicator={false}>{children}</ScrollView>
-      );
-    } else {
-      injectedChildren = (
-        <View>
-          <View
-            key="app-header-spacer"
-            style={{ height: Platform.OS === "ios" ? 100 : 0 }}
-          />
-          {children}
-          <View
-            key="app-footer-spacer"
-            style={{ height: Platform.OS === "ios" ? 25 : 0 }}
-          />
-        </View>
-      );
-    }
-  } else {
-    if (scrollable) {
-      injectedChildren = (
-        <ScrollView showsVerticalScrollIndicator={false}>
-          <View
-            key="app-header-spacer"
-            style={{ height: Platform.OS === "ios" ? 100 : 0 }}
-          />
-          {children}
-          <View
-            key="app-footer-spacer"
-            style={{ height: Platform.OS === "ios" ? 25 : 0 }}
-          />
-        </ScrollView>
-      );
-    } else {
-      injectedChildren = (
-        <View>
-          <View
-            key="app-header-spacer"
-            style={{ height: Platform.OS === "ios" ? 100 : 0 }}
-          />
-          {children}
-          <View
-            key="app-footer-spacer"
-            style={{ height: Platform.OS === "ios" ? 25 : 0 }}
-          />
-        </View>
-      );
-    }
-  }
+  const HEADER_CONTENT_HEIGHT = 64;
+  const TOTAL_HEADER_HEIGHT = showHeader
+    ? insets.top + HEADER_CONTENT_HEIGHT
+    : 0;
 
-  if (Platform.OS === "android") {
-    return (
-      <View
-        style={[
-          GlobalStyles.container,
-          {
-            flex: 1,
-          },
-        ]}
-      >
-        <StatusBar
-          barStyle="light-content"
-          backgroundColor={COLORS.background}
-          translucent={false}
-        />
-        <ContentWrapper
-          contentContainerStyle={scrollable ? { flexGrow: 1 } : undefined}
+  const renderHeader = () => {
+    if (!showHeader) return null;
+    return <AppHeader title={title} />;
+  };
+
+  const renderContent = () => (
+    <>
+      {showHeader && <View style={{ height: TOTAL_HEADER_HEIGHT }} />}
+
+      {children}
+
+      {isTabScreen ? (
+        <View style={{ height: Platform.OS === "ios" ? 90 : 20 }} />
+      ) : (
+        <View style={{ height: insets.bottom + 20 }} />
+      )}
+    </>
+  );
+
+  return (
+    <View
+      style={[
+        GlobalStyles.container,
+        { flex: 1, backgroundColor: COLORS.background },
+      ]}
+    >
+      <StatusBar
+        barStyle="light-content"
+        translucent
+        backgroundColor="transparent"
+      />
+
+      {renderHeader()}
+
+      {scrollable ? (
+        <ScrollView
+          contentInsetAdjustmentBehavior="never"
+          automaticallyAdjustContentInsets={false}
           showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ flexGrow: 1 }}
         >
-          {children}
-        </ContentWrapper>
-      </View>
-    );
-  }
-
-  if (Platform.OS === "ios") {
-    return (
-      <SafeAreaView style={GlobalStyles.container} edges={["left", "right"]}>
-        {injectedChildren}
-      </SafeAreaView>
-    );
-  }
+          {renderContent()}
+        </ScrollView>
+      ) : (
+        <View style={{ flex: 1 }}>{renderContent()}</View>
+      )}
+    </View>
+  );
 };
+
 export default AppView;

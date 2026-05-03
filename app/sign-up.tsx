@@ -48,7 +48,12 @@ export default function SignUpScreen() {
   };
 
   return (
-    <AppView scrollable={false} isTabScreen={false}>
+    <AppView
+      scrollable={false}
+      isTabScreen={false}
+      showHeader={true}
+      title="Create Profile"
+    >
       <View style={styles.signUpContainer}>
         <Text style={styles.title}>Create your TerriFit account for free</Text>
 

@@ -102,7 +102,7 @@ export default function RootLayout() {
           <StatusBar style="light" />
           <Stack
             screenOptions={{
-              headerShown: true,
+              headerShown: false,
               headerTitleAlign: "center",
               headerTransparent: true,
               headerStyle: {
