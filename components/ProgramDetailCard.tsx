@@ -17,7 +17,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
  * @todo Implement backend integration to replace the sampleProgram mock data.
  */
 export default function ProgramDetailCard({ id }: { id: string }) {
-  //TODO: Get program info from backend
+  //TODO: #BACKEND Get program info from backend
   const sampleProgram = {
     id: "",
     name: "sghsajg",

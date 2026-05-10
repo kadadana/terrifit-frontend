@@ -1,5 +1,6 @@
 import { COLORS, MARGIN } from "@/constants/theme";
 import { useRouter } from "expo-router";
+import * as SecureStore from "expo-secure-store";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
@@ -12,17 +13,20 @@ export default function AuthCheck() {
   }, []);
 
   const checkUserStatus = async () => {
-    //TODO: Gonna check token with AsyncStorage or SecureStore
-    setTimeout(() => {
-      const userToken = null;
+    try {
+      const userToken = await SecureStore.getItemAsync("userToken");
 
       if (userToken) {
         router.replace("/(tabs)/home");
       } else {
         router.replace("/login");
       }
+    } catch (error) {
+      console.error("Auth check error:", error);
+      router.replace("/login");
+    } finally {
       setIsLoading(false);
-    }, 2000);
+    }
   };
 
   return (

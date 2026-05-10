@@ -9,6 +9,7 @@ export const GlobalStyles = StyleSheet.create({
   },
   title: {
     fontSize: 24,
+    paddingVertical: SPACING.m,
     fontWeight: "bold",
     color: COLORS.primaryText,
   },

@@ -8,7 +8,7 @@ import { useLocalSearchParams } from "expo-router";
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-export default function ProgramDetailScreen() {
+export default function ProgramScreen() {
   const { id } = useLocalSearchParams();
   const program = MOCK_PROGRAM_DETAILS;
 

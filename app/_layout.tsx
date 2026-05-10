@@ -85,6 +85,18 @@ export default function RootLayout() {
                   title: "Sign Up",
                 }}
               />
+              <Stack.Screen
+                name="create-profile"
+                options={{
+                  title: "Create Profile",
+                }}
+              />
+              <Stack.Screen
+                name="exercise"
+                options={{
+                  title: "Exercise",
+                }}
+              />
             </Stack>
           </SafeAreaView>
         </View>
@@ -123,6 +135,7 @@ export default function RootLayout() {
             <Stack.Screen name="program" options={{ title: "Program" }} />
             <Stack.Screen name="index" options={{ title: "" }} />
             <Stack.Screen name="sign-up" options={{ title: "Sign Up" }} />
+            <Stack.Screen name="exercise" options={{ title: "Exercise" }} />
             <Stack.Screen
               name="create-profile"
               options={{ title: "Create Profile" }}

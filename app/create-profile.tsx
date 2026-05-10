@@ -23,7 +23,7 @@ import {
   View,
 } from "react-native";
 
-export default function CreateProfile() {
+export default function CreateProfileScreen() {
   const { user, profile, updateProfile, resetStore } = useCreateAccountStore();
   const { email, password } = useLocalSearchParams<{
     email: string;

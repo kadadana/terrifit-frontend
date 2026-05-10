@@ -1,4 +1,5 @@
 import { COLORS, MARGIN, SPACING } from "@/constants/theme";
+import { useSafeNavigation } from "@/hooks/useSafeNavigation";
 import { WorkoutView } from "@/types/views/workout";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
@@ -30,11 +31,12 @@ interface WorkoutItemProps {
  * @returns {JSX.Element} A stylized card showcasing exercise parameters with a quick-start action.
  */
 const WorkoutItemCard: React.FC<WorkoutItemProps> = ({ workout }) => {
+  const { safePush } = useSafeNavigation();
   return (
     <TouchableOpacity
       activeOpacity={0.7}
       onPress={() => {
-        //TODO: navigate to the exercise info screen
+        safePush("/exercise", { id: workout.exerciseId });
       }}
       style={styles.workoutItem}
     >

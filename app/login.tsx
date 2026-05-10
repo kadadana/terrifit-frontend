@@ -2,6 +2,7 @@ import AppView from "@/components/AppView";
 import { COLORS, SPACING } from "@/constants/theme";
 import { useSafeNavigation } from "@/hooks/useSafeNavigation";
 import { GlobalStyles } from "@/styles/globalStyles";
+import * as SecureStore from "expo-secure-store";
 import React, { useState } from "react";
 import {
   Alert,
@@ -17,8 +18,12 @@ export default function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     if (email === "admin" && password === "123") {
+      await SecureStore.setItemAsync(
+        "userToken",
+        "gercek_veya_gecici_token_degeri",
+      );
       safeReplace("/home");
     } else {
       Alert.alert("Error", "Username or password is wrong!");

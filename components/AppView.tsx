@@ -49,6 +49,8 @@ const AppView: React.FC<AppViewProps> = ({
     ? insets.top + HEADER_CONTENT_HEIGHT
     : 0;
 
+  const TAB_BAR_HEIGHT = 90;
+
   const renderHeader = () => {
     if (!showHeader) return null;
     return <AppHeader title={title} />;
@@ -91,7 +93,9 @@ const AppView: React.FC<AppViewProps> = ({
           contentContainerStyle={{ flexGrow: 1 }}
         >
           {renderContent()}
-          <View style={{ height: Platform.OS === "ios" ? 90 : 100 }} />
+          <View
+            style={{ height: Platform.OS === "ios" ? TAB_BAR_HEIGHT : 100 }}
+          />
         </ScrollView>
       ) : (
         <View style={{ flex: 1 }}>{renderContent()}</View>

@@ -234,7 +234,7 @@ export const MOCK_PROGRAM_DETAILS: ProgramView = {
     {
       id: "w1",
       programId: "PROG-101",
-      exerciseId: "21058",
+      exerciseId: "1",
       exerciseName: "Incline Barbell Bench Press",
       set: 4,
       rep: 10,
@@ -245,7 +245,7 @@ export const MOCK_PROGRAM_DETAILS: ProgramView = {
     {
       id: "w2",
       programId: "PROG-101",
-      exerciseId: "21059",
+      exerciseId: "2",
       exerciseName: "Dumbbell Shoulder Press",
       set: 3,
       rep: 12,
@@ -256,7 +256,7 @@ export const MOCK_PROGRAM_DETAILS: ProgramView = {
     {
       id: "w3",
       programId: "PROG-101",
-      exerciseId: "21060",
+      exerciseId: "3",
       exerciseName: "Weighted Dips",
       set: 3,
       rep: 8,
@@ -267,7 +267,7 @@ export const MOCK_PROGRAM_DETAILS: ProgramView = {
     {
       id: "w4",
       programId: "PROG-101",
-      exerciseId: "21061",
+      exerciseId: "4",
       exerciseName: "Lateral Raises",
       set: 4,
       rep: 15,
@@ -278,7 +278,7 @@ export const MOCK_PROGRAM_DETAILS: ProgramView = {
     {
       id: "w5",
       programId: "PROG-101",
-      exerciseId: "21062",
+      exerciseId: "5",
       exerciseName: "Triceps Pushdown (Cable)",
       set: 3,
       rep: 12,
@@ -289,7 +289,7 @@ export const MOCK_PROGRAM_DETAILS: ProgramView = {
     {
       id: "w6",
       programId: "PROG-101",
-      exerciseId: "21063",
+      exerciseId: "6",
       exerciseName: "Push Ups (to Failure)",
       set: 2,
       rep: 0,

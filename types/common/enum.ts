@@ -22,3 +22,18 @@ export enum ExerciseType {
   TIME = "time",
   REPETITION = "repetition",
 }
+
+export enum ExerciseTypeIcon {
+  TIME = "time-outline",
+  REPETITION = "repeat",
+}
+
+//TODO: #FRONTEND - create your own icons for these instead of using Ionicons, and update the enum accordingly
+export enum ExerciseMuscleGroupIcon {
+  CHEST = "barbell",
+  BACK = "body",
+  LEGS = "walk",
+  ARMS = "hand-left",
+  SHOULDERS = "shield-checkmark",
+  CORE = "fitness",
+}

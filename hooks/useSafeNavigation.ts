@@ -28,6 +28,9 @@ export const useSafeNavigation = () => {
 
   const safePush = useCallback(
     (pathname: string, params?: Record<string, any>) => {
+      console.log(
+        "pathname: " + pathname + " params:" + JSON.stringify(params),
+      );
       if (isNavigating.current) return;
       isNavigating.current = true;
 
@@ -40,6 +43,9 @@ export const useSafeNavigation = () => {
 
   const safeReplace = useCallback(
     (pathname: string, params?: Record<string, any>) => {
+      console.log(
+        "pathname: " + pathname + " params:" + JSON.stringify(params),
+      );
       if (isNavigating.current) return;
       isNavigating.current = true;
 

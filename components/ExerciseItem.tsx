@@ -26,7 +26,7 @@ const ExerciseItemCard: React.FC<{ exerciseItem: ExerciseView }> = ({
     <TouchableOpacity
       activeOpacity={0.7}
       onPress={() => {
-        //TODO: navigate to the exercise info screen
+        safePush("/exercise", { id: exerciseItem.id });
       }}
       style={styles.programItem}
     >
