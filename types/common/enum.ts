@@ -1,4 +1,5 @@
 export enum MuscleGroup {
+  ALL = "all",
   CHEST = "chest",
   BACK = "back",
   LEGS = "legs",
@@ -15,4 +16,9 @@ export enum Gender {
 export enum RelStatus {
   FOLLOWED = "followed",
   BLOCKED = "blocked",
+}
+
+export enum ExerciseType {
+  TIME = "time",
+  REPETITION = "repetition",
 }

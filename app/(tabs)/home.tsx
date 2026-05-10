@@ -9,7 +9,12 @@ import { StyleSheet, Text, View } from "react-native";
 
 export default function HomeScreen() {
   return (
-    <AppView isTabScreen={true} scrollable={true}>
+    <AppView
+      isTabScreen={true}
+      scrollable={true}
+      showHeader={true}
+      title="TerriFit"
+    >
       <View>
         <WeeklyCalendar programs={MOCK_PROGRAMS} />
 
@@ -17,6 +22,7 @@ export default function HomeScreen() {
           style={[
             GlobalStyles.contentContainer,
             {
+              marginVertical: 0,
               justifyContent: "space-between",
               height: null,
             },

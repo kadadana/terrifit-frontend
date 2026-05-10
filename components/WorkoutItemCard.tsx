@@ -3,6 +3,7 @@ import { WorkoutView } from "@/types/views/workout";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import TextTicker from "react-native-text-ticker";
 import PlayCircle from "./PlayCircle";
 
 interface WorkoutItemProps {
@@ -38,7 +39,18 @@ const WorkoutItemCard: React.FC<WorkoutItemProps> = ({ workout }) => {
       style={styles.workoutItem}
     >
       <View style={styles.workoutInfo}>
-        <Text style={styles.exerciseName}>{workout.exerciseId}</Text>
+        <TextTicker
+          style={styles.exerciseName}
+          duration={2000}
+          bounce
+          loop
+          scroll={false}
+          repeatSpacer={50}
+          marqueeDelay={1000}
+          shouldAnimateTreshold={10}
+        >
+          {workout.exerciseName}
+        </TextTicker>
         <Text style={styles.setInfo}>
           {workout.set} Sets ×{" "}
           {workout.rep ? `${workout.rep} Reps` : `${workout.duration}s`}
@@ -64,20 +76,20 @@ const WorkoutItemCard: React.FC<WorkoutItemProps> = ({ workout }) => {
 const styles = StyleSheet.create({
   workoutItem: {
     flexDirection: "row",
-    backgroundColor: "#111",
+    backgroundColor: COLORS.card,
     padding: SPACING.l,
     borderRadius: 22,
     marginTop: MARGIN.m,
     alignItems: "center",
     justifyContent: "space-between",
     borderWidth: 1,
-    borderColor: "#1a1a1a",
+    borderColor: COLORS.border_dark,
   },
   workoutInfo: {
     flex: 1,
   },
   exerciseName: {
-    color: "#FFF",
+    color: COLORS.white,
     fontSize: 18,
     fontWeight: "700",
     marginBottom: 4,
@@ -101,7 +113,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   restText: {
-    color: "#666",
+    color: COLORS.gray_dark,
     fontSize: 12,
     marginLeft: 4,
   },

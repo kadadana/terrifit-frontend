@@ -75,7 +75,6 @@ export const ProfileContent = ({
       <View
         style={[
           {
-            paddingBottom: SPACING.m,
             justifyContent: "space-between",
             height: null,
             backgroundColor: COLORS.background,

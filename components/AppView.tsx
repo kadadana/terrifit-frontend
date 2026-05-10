@@ -44,7 +44,6 @@ const AppView: React.FC<AppViewProps> = ({
   showHeader = true,
 }) => {
   const insets = useSafeAreaInsets();
-
   const HEADER_CONTENT_HEIGHT = 64;
   const TOTAL_HEADER_HEIGHT = showHeader
     ? insets.top + HEADER_CONTENT_HEIGHT
@@ -62,9 +61,9 @@ const AppView: React.FC<AppViewProps> = ({
       {children}
 
       {isTabScreen ? (
-        <View style={{ height: Platform.OS === "ios" ? 90 : 20 }} />
+        <View style={{ height: Platform.OS === "ios" ? 0 : 20 }} />
       ) : (
-        <View style={{ height: insets.bottom + 20 }} />
+        <View style={{ height: insets.bottom }} />
       )}
     </>
   );
@@ -92,6 +91,7 @@ const AppView: React.FC<AppViewProps> = ({
           contentContainerStyle={{ flexGrow: 1 }}
         >
           {renderContent()}
+          <View style={{ height: Platform.OS === "ios" ? 90 : 100 }} />
         </ScrollView>
       ) : (
         <View style={{ flex: 1 }}>{renderContent()}</View>

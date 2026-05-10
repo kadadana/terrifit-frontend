@@ -27,9 +27,23 @@ export default function PlayCircle({ id, type }: PlayCircleProps) {
     <TouchableOpacity
       activeOpacity={0.6}
       onPress={handlePress}
-      style={[styles.playCircle]}
+      style={
+        type === "program"
+          ? styles.playCircle
+          : [
+              styles.playCircle,
+              {
+                backgroundColor: COLORS.gray_dark,
+                shadowColor: COLORS.gray_dark,
+              },
+            ]
+      }
     >
-      <Ionicons name="play" size={18} color={COLORS.white} />
+      <Ionicons
+        name={type === "program" ? "play" : "information-sharp"}
+        size={18}
+        color={COLORS.white}
+      />
     </TouchableOpacity>
   );
 }

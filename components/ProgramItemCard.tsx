@@ -1,6 +1,6 @@
 import { BORDER_RADIUS, COLORS, MARGIN, SPACING } from "@/constants/theme";
 import { useSafeNavigation } from "@/hooks/useSafeNavigation";
-import { ProgramView } from "@/types/views/program";
+import { ProgramView } from "@/types/views/ProgramView";
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import PlayCircle from "./PlayCircle";

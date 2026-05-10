@@ -93,13 +93,13 @@ export default function WeeklyCalendar({
 
             const prog = programMap[dateStr || ""];
 
-            let topDotColor = isToday ? "#FFFFFF" : null;
+            let topDotColor = isToday ? COLORS.white : null;
             let bottomDotColor = null;
 
             if (prog) {
-              if (prog.isDone) bottomDotColor = "#33ff00";
-              else if (isPast) bottomDotColor = "#FF3B30";
-              else bottomDotColor = "#007AFF";
+              if (prog.isDone) bottomDotColor = COLORS.greenDot;
+              else if (isPast) bottomDotColor = COLORS.primary;
+              else bottomDotColor = COLORS.blueDot;
             }
 
             return (
@@ -108,7 +108,7 @@ export default function WeeklyCalendar({
                 activeOpacity={0.7}
                 style={[
                   styles.dayCard,
-                  isSelected && { backgroundColor: "#000" },
+                  isSelected && { backgroundColor: COLORS.background },
                 ]}
                 onPress={() => setSelectedFullDate(itemDate)}
               >
@@ -121,11 +121,19 @@ export default function WeeklyCalendar({
                   />
                 )}
 
-                <Text style={[styles.dayName, isSelected && { color: "#fff" }]}>
+                <Text
+                  style={[
+                    styles.dayName,
+                    isSelected && { color: COLORS.white },
+                  ]}
+                >
                   {item.dayName}
                 </Text>
                 <Text
-                  style={[styles.dayNumber, isSelected && { color: "#fff" }]}
+                  style={[
+                    styles.dayNumber,
+                    isSelected && { color: COLORS.white },
+                  ]}
                 >
                   {item.dayNumber}
                 </Text>
@@ -149,23 +157,43 @@ export default function WeeklyCalendar({
 
       <TouchableOpacity
         activeOpacity={0.8}
+        style={{ flex: 1 }}
         onPress={() => {
           if (currentWorkout?.id) {
             safePush("/program", { id: currentWorkout.id });
           }
         }}
       >
-        <View style={GlobalStyles.contentContainer}>
-          <Text style={styles.workoutTitle}>
-            {isTodaySelected ? "Today's Focus" : "Selected Day Focus"}
-          </Text>
-          <View style={GlobalStyles.divider} />
+        <View
+          style={[
+            GlobalStyles.contentContainer,
+            {
+              flex: 1,
+              justifyContent: "space-around",
+              alignItems: "center",
+              minHeight: 120,
+            },
+          ]}
+        >
+          <View style={{ flex: 1, justifyContent: "center" }}>
+            <Text style={[styles.workoutTitle, { textAlign: "center" }]}>
+              {isTodaySelected ? "Today's Focus" : "Selected Day Focus"}
+            </Text>
+          </View>
 
-          <Text
-            style={[styles.workoutName, !currentWorkout && { color: "#888" }]}
-          >
-            {currentWorkout ? `Program #${currentWorkout.id}` : "Rest Day"}
-          </Text>
+          <View style={[GlobalStyles.divider, { width: "80%" }]} />
+
+          <View style={{ flex: 1, justifyContent: "center" }}>
+            <Text
+              style={[
+                styles.workoutName,
+                !currentWorkout && { color: COLORS.gray },
+                { textAlign: "center" },
+              ]}
+            >
+              {currentWorkout ? `Program #${currentWorkout.id}` : "Rest Day"}
+            </Text>
+          </View>
         </View>
       </TouchableOpacity>
     </View>
@@ -191,7 +219,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   dayName: {
-    color: "#666",
+    color: COLORS.gray,
     fontSize: 10,
     fontWeight: "bold",
   },
@@ -199,7 +227,7 @@ const styles = StyleSheet.create({
     color: COLORS.primaryText,
     fontSize: 18,
     fontWeight: "bold",
-    marginTop: 4,
+    marginTop: MARGIN.xs,
   },
   workoutTitle: {
     color: COLORS.primary,

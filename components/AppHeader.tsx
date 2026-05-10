@@ -24,13 +24,19 @@ export const AppHeader = ({ title }: { title: string }) => {
         maskElement={
           <LinearGradient
             colors={["black", "black", "transparent"]}
-            locations={[0, 0.7, 1]}
+            locations={[0, 0.75, 1]}
             style={StyleSheet.absoluteFill}
           />
         }
       >
         <BlurView intensity={10} tint="dark" style={StyleSheet.absoluteFill} />
       </MaskedView>
+
+      <LinearGradient
+        colors={[COLORS.background, "rgba(0,0,0,0.3)", "transparent"]}
+        locations={[0, 0.3, 0.7]}
+        style={StyleSheet.absoluteFill}
+      />
 
       <View style={[styles.content, { paddingTop: insets.top }]}>
         {canGoBack && (
@@ -45,7 +51,7 @@ export const AppHeader = ({ title }: { title: string }) => {
           </TouchableOpacity>
         )}
 
-        <Text style={styles.title} numberOfLines={1}>
+        <Text style={[styles.title, { top: -10 }]} numberOfLines={1}>
           {title}
         </Text>
       </View>
@@ -71,7 +77,6 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
     fontSize: 26,
     fontWeight: "900",
-    transform: [{ translateY: -10 }],
   },
   backButton: {
     position: "absolute",

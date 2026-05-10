@@ -41,6 +41,39 @@ export default function ProgramsScreen() {
       title="Programs"
     >
       <View>
+        <View style={[GlobalStyles.searchContainer]}>
+          <Ionicons
+            name="search"
+            size={20}
+            color={COLORS.gray}
+            style={GlobalStyles.searchIcon}
+          />
+          <TextInput
+            style={[GlobalStyles.searchInput, { flex: 1 }]}
+            placeholder={
+              activeTab === "explore"
+                ? "Search new programs"
+                : "Search your collection"
+            }
+            placeholderTextColor={COLORS.gray}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => {
+              if (searchQuery === "") setIsFocused(false);
+            }}
+          />
+
+          {(isFocused || searchQuery.length > 0) && (
+            <TouchableOpacity
+              onPress={handleCancel}
+              style={{ paddingLeft: 10 }}
+            >
+              <Ionicons name="close-circle" size={20} color={COLORS.gray} />
+            </TouchableOpacity>
+          )}
+        </View>
+
         <View style={GlobalStyles.tabContainer}>
           <TouchableOpacity
             style={[
@@ -74,44 +107,6 @@ export default function ProgramsScreen() {
               Your Programs
             </Text>
           </TouchableOpacity>
-        </View>
-
-        <View
-          style={[
-            GlobalStyles.searchContainer,
-            { flexDirection: "row", alignItems: "center" },
-          ]}
-        >
-          <Ionicons
-            name="search"
-            size={20}
-            color={COLORS.gray}
-            style={GlobalStyles.searchIcon}
-          />
-          <TextInput
-            style={[GlobalStyles.searchInput, { flex: 1 }]}
-            placeholder={
-              activeTab === "explore"
-                ? "Search new programs"
-                : "Search your collection"
-            }
-            placeholderTextColor={COLORS.gray}
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => {
-              if (searchQuery === "") setIsFocused(false);
-            }}
-          />
-
-          {(isFocused || searchQuery.length > 0) && (
-            <TouchableOpacity
-              onPress={handleCancel}
-              style={{ paddingLeft: 10 }}
-            >
-              <Ionicons name="close-circle" size={20} color={COLORS.gray} />
-            </TouchableOpacity>
-          )}
         </View>
       </View>
 

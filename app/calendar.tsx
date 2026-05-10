@@ -1,6 +1,6 @@
 import AppView from "@/components/AppView";
 import ProgramDetailCard from "@/components/ProgramDetailCard";
-import { COLORS } from "@/constants/theme";
+import { COLORS, MARGIN } from "@/constants/theme";
 import { MOCK_PROGRAMS } from "@/mocks/mocks";
 import { GlobalStyles } from "@/styles/globalStyles";
 import { ProgramActivityView } from "@/types/views/program-activity";
@@ -106,9 +106,9 @@ export default function CalendarScreen() {
 
                 let bottomDotColor = null;
                 if (prog) {
-                  if (prog.isDone) bottomDotColor = "#33ff00";
+                  if (prog.isDone) bottomDotColor = COLORS.greenDot;
                   else if (isPast) bottomDotColor = COLORS.primary;
-                  else bottomDotColor = "#007AFF";
+                  else bottomDotColor = COLORS.blueDot;
                 }
 
                 return (
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   weekNamesRow: {
     flexDirection: "row",
     width: "100%",
-    marginBottom: 10,
+    marginBottom: MARGIN.m,
   },
   daysGrid: {
     flexDirection: "row",
@@ -200,12 +200,12 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   weekDayText: {
-    color: "#555",
+    color: COLORS.gray_dark,
     fontSize: 11,
     fontWeight: "bold",
   },
   dayText: {
-    color: "#fff",
+    color: COLORS.white,
     fontSize: 16,
     fontWeight: "600",
   },

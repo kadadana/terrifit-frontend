@@ -1,8 +1,9 @@
-import { Gender } from "@/types/common/enum";
+import { ExerciseType, Gender, MuscleGroup } from "@/types/common/enum";
+import { ExerciseView } from "@/types/views/exercise";
 import { PostView } from "@/types/views/post";
 import { ProfileView } from "@/types/views/profile";
-import { ProgramView } from "@/types/views/program";
 import { ProgramActivityView } from "@/types/views/program-activity";
+import { ProgramView } from "@/types/views/ProgramView";
 
 export const MOCK_PROGRAMS: ProgramActivityView[] = [
   {
@@ -234,67 +235,67 @@ export const MOCK_PROGRAM_DETAILS: ProgramView = {
       id: "w1",
       programId: "PROG-101",
       exerciseId: "21058",
-      exerciseName: "Bench Press",
-      set: 3,
-      rep: 8,
-      weight: 50,
-      rest: 30,
+      exerciseName: "Incline Barbell Bench Press",
+      set: 4,
+      rep: 10,
+      weight: 60,
+      rest: 90,
       sortOrder: 1,
     },
     {
       id: "w2",
       programId: "PROG-101",
-      exerciseId: "21058",
-      exerciseName: "Bench Press",
+      exerciseId: "21059",
+      exerciseName: "Dumbbell Shoulder Press",
       set: 3,
-      rep: 8,
-      weight: 50,
-      rest: 30,
-      sortOrder: 1,
+      rep: 12,
+      weight: 22.5,
+      rest: 60,
+      sortOrder: 2,
     },
     {
       id: "w3",
       programId: "PROG-101",
-      exerciseId: "21058",
-      exerciseName: "Bench Press",
+      exerciseId: "21060",
+      exerciseName: "Weighted Dips",
       set: 3,
       rep: 8,
-      weight: 50,
-      rest: 30,
-      sortOrder: 1,
+      weight: 15,
+      rest: 60,
+      sortOrder: 3,
     },
     {
       id: "w4",
       programId: "PROG-101",
-      exerciseId: "21058",
-      exerciseName: "Bench Press",
-      set: 3,
-      rep: 8,
-      weight: 50,
-      rest: 30,
-      sortOrder: 1,
+      exerciseId: "21061",
+      exerciseName: "Lateral Raises",
+      set: 4,
+      rep: 15,
+      weight: 10,
+      rest: 45,
+      sortOrder: 4,
     },
     {
       id: "w5",
       programId: "PROG-101",
-      exerciseId: "21058",
-      exerciseName: "Bench Press",
+      exerciseId: "21062",
+      exerciseName: "Triceps Pushdown (Cable)",
       set: 3,
-      rep: 8,
-      weight: 50,
-      rest: 30,
-      sortOrder: 1,
+      rep: 12,
+      weight: 35,
+      rest: 45,
+      sortOrder: 5,
     },
     {
       id: "w6",
       programId: "PROG-101",
-      exerciseId: "21058",
-      exerciseName: "Bench Press",
-      set: 3,
-      rep: 8,
-      weight: 50,
-      rest: 30,
-      sortOrder: 1,
+      exerciseId: "21063",
+      exerciseName: "Push Ups (to Failure)",
+      set: 2,
+      rep: 0,
+      weight: 0,
+      rest: 60,
+      sortOrder: 6,
     },
   ],
 };
@@ -310,3 +311,66 @@ export const MOCK_PROFILE: ProfileView = {
   weight: 80,
   programs: [...MOCK_YOURS, ...MOCK_EXPLORE],
 };
+
+export const MOCK_EXERCISES: ExerciseView[] = [
+  {
+    id: "1",
+    name: "Bench Press",
+    category: "Strength",
+    muscleGroup: MuscleGroup.CHEST,
+    type: ExerciseType.REPETITION,
+    description:
+      "The king of upper body exercises. Keep your feet planted and back slightly arched.",
+    animation: "bench_press_anim",
+  },
+  {
+    id: "2",
+    name: "Pull Ups",
+    category: "Strength",
+    muscleGroup: MuscleGroup.BACK,
+    type: ExerciseType.REPETITION,
+    description:
+      "Focus on pulling with your elbows and squeezing your shoulder blades at the top.",
+    animation: "pull_ups_anim",
+  },
+  {
+    id: "3",
+    name: "Barbell Squat",
+    category: "Strength",
+    muscleGroup: MuscleGroup.LEGS,
+    type: ExerciseType.REPETITION,
+    description:
+      "Keep your core tight and descend until thighs are parallel to the floor.",
+    animation: "squat_anim",
+  },
+  {
+    id: "4",
+    name: "Overhead Press",
+    category: "Strength",
+    muscleGroup: MuscleGroup.SHOULDERS,
+    type: ExerciseType.REPETITION,
+    description:
+      "Drive the weight vertically while keeping your glutes engaged to protect your lower back.",
+    animation: "overhead_press_anim",
+  },
+  {
+    id: "5",
+    name: "Barbell Bicep Curls",
+    category: "Strength",
+    muscleGroup: MuscleGroup.ARMS,
+    type: ExerciseType.REPETITION,
+    description:
+      "Keep your elbows pinned to your sides and avoid using momentum.",
+    animation: "bicep_curls_anim",
+  },
+  {
+    id: "6",
+    name: "Plank",
+    category: "Stability",
+    muscleGroup: MuscleGroup.CORE,
+    type: ExerciseType.TIME,
+    description:
+      "Maintain a straight line from head to heels. Don't let your hips sag.",
+    animation: "plank_anim",
+  },
+];

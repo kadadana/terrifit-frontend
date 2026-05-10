@@ -4,10 +4,12 @@ export const COLORS = {
   card: "#111111",
   primaryText: "#FFFFFF",
   gray: "#888888",
+  gray_dark: "#666",
   border: "#333333",
   border_dark: "#1a1a1a",
-  gray_dark: "#666",
   white: "#fff",
+  greenDot: "#33ff00",
+  blueDot: "#007AFF",
 };
 
 export const SPACING = {
